@@ -114,8 +114,8 @@ function drawScore(){
     console.log(score);
     ctx.fillStyle = "yellow";
     ctx.fillRect(10, 30, 150, 40);
-    
-    ctx.fillStyle = "white";
+
+    ctx.fillStyle = "black";
     ctx.font = "20px Arial";
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
