@@ -8,6 +8,45 @@ let height = 40;
 
 let speed = 5;
 const keys = {};
+
+let obstacles = [];
+
+let frameCount = 0;
+
+
+function createObstacl() {
+    const obstacle = {
+        x: Math.random() * (canvas.width - 40),
+        y: -40,
+        width: 40,
+        height: 40,
+        speed: 3
+    };
+
+    obstacles.push(obstacle);
+}
+function updateObstacles() {
+    for (let obstacle of obstacles) {
+        obstacle.y += obstacle.speed;
+    }
+
+    obstacles = 
+    obstacles.filter(function(obstacle) {
+        return obstacle.y < canvas.height;
+    });
+}
+function drawObstacles() {
+    ctx.fillStyle = "red";
+
+    for (let obstacle of obstacles) {
+        ctx.fillRect(
+            obstacle.x,
+            obstacle.y,
+            obstacle.width,
+            obstacle.height
+        );
+    }
+}
 document.addEventListener("keydown", function(event) {
     keys[event.key] = true;
 });
@@ -32,8 +71,18 @@ function update() {
 }
 
 function gameLoop() {
+    frameCount += 1;
+
+    if (frameCount % 60 === 0) {
+        createObstacl();
+    }
+
     update();
+    updateObstacles();
+
     draw();
+    drawObstacles();
+
     requestAnimationFrame(gameLoop);
 }
 
