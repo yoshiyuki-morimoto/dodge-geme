@@ -47,7 +47,7 @@ function drawObstacles() {
         );
     }
 }
-function isCollect(obstacle) {
+function isCollision(obstacle) {
     return (
         x < obstacle.x + obstacle.width &&
         x + width > obstacle.x &&
