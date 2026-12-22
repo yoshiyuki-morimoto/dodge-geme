@@ -23,7 +23,7 @@ function createObstacl() {
         y: -40,
         width: 40,
         height: 40,
-        speed: 3
+        speed: 3 + 0.3 * score
     };
 
     obstacles.push(obstacle);
