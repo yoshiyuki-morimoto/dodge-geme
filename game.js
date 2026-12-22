@@ -47,6 +47,33 @@ function drawObstacles() {
         );
     }
 }
+function isCollect(obstacle) {
+    return (
+        x < obstacle.x + obstacle.width &&
+        x + width > obstacle.x &&
+        y < obstacle.y + obstacle.height &&
+        y + height > obstacle.y
+    );
+}
+function checkCollisions() {
+    for (let obstacle of obstacles) {
+        if (isCollision(obstacle)) {
+            return true;
+        }
+    }
+    return false;
+}
+function drawGameOver() {
+    ctx.fillStyle = "white";
+    ctx.front = "30px Arial";
+    ctx.textAlign = "center";
+
+    ctx.fillText(
+        "GAME OVER",
+        canvas.width / 2, 
+        canvas.height / 2
+    );
+}
 document.addEventListener("keydown", function(event) {
     keys[event.key] = true;
 });
@@ -82,6 +109,11 @@ function gameLoop() {
 
     draw();
     drawObstacles();
+
+    if (checkCollisions()) {
+        drawGameOver();
+        return;
+    }
 
     requestAnimationFrame(gameLoop);
 }
