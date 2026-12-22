@@ -13,6 +13,9 @@ let obstacles = [];
 
 let frameCount = 0;
 
+let score = 0;
+
+let isGameOver = false;
 
 function createObstacl() {
     const obstacle = {
@@ -65,7 +68,7 @@ function checkCollisions() {
 }
 function drawGameOver() {
     ctx.fillStyle = "white";
-    ctx.front = "30px Arial";
+    ctx.font = "30px Arial";
     ctx.textAlign = "center";
 
     ctx.fillText(
@@ -73,9 +76,20 @@ function drawGameOver() {
         canvas.width / 2, 
         canvas.height / 2
     );
+
+    ctx.font = "18px Arial";
+
+    ctx.fillText("press Enter to Restart",
+        canvas.width / 2, 
+        canvas.height / 2 + 40
+    );
 }
 document.addEventListener("keydown", function(event) {
     keys[event.key] = true;
+
+    if (event.key === "Enter" && isGameOver) {
+        restartGame();
+    }
 });
 document.addEventListener("keyup", function(event) {
     keys[event.key] = false;
@@ -96,12 +110,35 @@ function update() {
     }
     x = Math.max(0, Math.min(x, canvas.width - width));
 }
+function drawScore(){
+    console.log(score);
+    ctx.fillStyle = "yellow";
+    ctx.fillRect(10, 30, 150, 40);
+    
+    ctx.fillStyle = "white";
+    ctx.font = "20px Arial";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.fillText("Score:" + score, 10, 30);
+}
+function restartGame() {
+    x = 180;
+    y = 440;
 
+    obstacles = [];
+    frameCount = 0;
+    score = 0;
+
+    isGameOver = false;
+
+    gameLoop();
+}
 function gameLoop() {
     frameCount += 1;
 
     if (frameCount % 60 === 0) {
         createObstacl();
+        score += 1;
     }
 
     update();
@@ -109,8 +146,10 @@ function gameLoop() {
 
     draw();
     drawObstacles();
+    drawScore();
 
     if (checkCollisions()) {
+        isGameOver = true;
         drawGameOver();
         return;
     }
