@@ -17,6 +17,32 @@ let score = 0;
 
 let isGameOver = false;
 
+function movePlayer(event) {
+    const rect = 
+    canvas.getBoundingClientRect();
+
+    const touchX = 
+    (event.clientX - rect.left) * canvas.width / rect.width;
+
+    x = touchX - width / 2;
+    x = Math.max(0, Math.min(x, canvas.width - width));
+
+}
+canvas.addEventListener("pointerdown", 
+    function(event) {
+        if (isGameOver) {
+            restartGame();
+            return;
+        }
+canvas.setPointerCapture(event.pointerId);
+    movePlayer(event);
+});
+canvas.addEventListener("pointermove",
+function(event) {
+        if (!isGameOver && event.buttons === 1) {
+            movePlayer(event);
+        }
+});
 function createObstacl() {
     const obstacle = {
         x: Math.random() * (canvas.width - 40),

@@ -8,5 +8,8 @@ body {
 }
 canvas {
     background-color: #111;
-    border: 2px solid white;
+    outline: 2px solid white;
+    width: min(400px, 90vw, 72vh);
+    height: auto;
+    touch-action: none;
 }
